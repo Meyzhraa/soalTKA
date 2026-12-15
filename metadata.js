@@ -12,20 +12,6 @@ const SUBJECT_META = {
         text: "text-sage-dark",
         bar: "bg-sage",
         desc: "Numerasi, geometri & pemecahan masalah"
-    },
-    "IPAS": {
-        icon: "microscope",
-        bg: "bg-butter-light",
-        text: "text-amber-700",
-        bar: "bg-amber-500",
-        desc: "Sains alam, teknologi & sosial budaya"
-    },
-    "Pendidikan Pancasila": {
-        icon: "shield-check",
-        bg: "bg-coral-light",
-        text: "text-coral-dark",
-        bar: "bg-coral",
-        desc: "Nilai Pancasila, norma & kebinekaan"
     }
 };
 
