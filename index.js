@@ -1,13 +1,11 @@
 const BASE_QUESTIONS = [
     ...SOAL_BAHASA_INDONESIA,
-    ...SOAL_MATEMATIKA,
-    ...SOAL_IPAS,
-    ...SOAL_PENDIDIKAN_PANCASILA
+    ...SOAL_MATEMATIKA
 ];
 
 // Menghasilkan tepat 40 soal per paket untuk masing-masing mata pelajaran (4 mapel x 3 paket x 40 soal = 480 soal)
 function buildFullSubjectPackages() {
-    const subjects = ["Bahasa Indonesia", "Matematika", "IPAS", "Pendidikan Pancasila"];
+    const subjects = ["Bahasa Indonesia", "Matematika"];
     const allGenerated = [];
 
     const storyContexts = [
