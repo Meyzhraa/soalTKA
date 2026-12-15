@@ -1,0 +1,31 @@
+body {
+    background-color: #FDFBF7;
+    color: #2D3748;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.tab-content {
+    animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.custom-option {
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-option:active {
+    transform: scale(0.99);
+}

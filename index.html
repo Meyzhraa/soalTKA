@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taktis TKA SD Kelas 6 - Latihan & Simulasi Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        creamDark: '#F2EFE4',
+                        sage: { DEFAULT: '#4A8B71', light: '#EBF5F0', dark: '#366B56' },
+                        butter: { DEFAULT: '#FDE68A', light: '#FFFBEB', dark: '#D4B044' },
+                        softblue: { DEFAULT: '#0284C7', light: '#E0F2FE', dark: '#0369A1' },
+                        coral: { DEFAULT: '#DC2626', light: '#FEE2E2', dark: '#B91C1C' }
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 24px -4px rgba(45, 55, 72, 0.06)',
+                        'card': '0 4px 16px -2px rgba(45, 55, 72, 0.05)',
+                        'nav': '0 -4px 20px rgba(0, 0, 0, 0.04)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-28 selection:bg-softblue-light selection:text-softblue-dark">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- Custom Modal Container -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-100 transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon" class="w-10 h-10 rounded-2xl bg-butter-light text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="modal-title" class="font-display font-bold text-lg text-slate-800">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-slate-600 text-sm leading-relaxed mb-6">Apakah kamu yakin ingin melanjutkan?</p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-5 py-2.5 rounded-2xl font-semibold text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                <button id="modal-confirm" class="px-5 py-2.5 rounded-2xl font-semibold text-sm text-white bg-softblue hover:bg-softblue-dark transition shadow-sm">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 border-b border-amber-900/5">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-softblue to-sage flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-lg leading-tight text-slate-800">Taktis TKA SD</h1>
+                    <p class="text-xs font-medium text-slate-500">Kelas 6 • Kurikulum Merdeka</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-butter-light border border-butter px-3 py-1.5 rounded-full">
+                    <i data-lucide="flame" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                    <span id="header-streak" class="font-display font-bold text-xs text-amber-900">1 Hari</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5">
+
+        <!-- VIEW 1: BERANDA -->
+        <section id="view-beranda" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-900/5 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-32 h-32 bg-butter-light rounded-full opacity-70 pointer-events-none"></div>
+                <div class="absolute right-12 -bottom-8 w-24 h-24 bg-sage-light rounded-full opacity-70 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-softblue-light text-softblue-dark font-bold text-xs mb-2">
+                        Siap Hadapi TKA SD! 🚀
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl text-slate-800 mb-1">Halo, Pejuang Kelas 6!</h2>
+                    <p class="text-slate-600 text-sm mb-5 max-w-md leading-relaxed">
+                        Yuk berlatih soal berbasis stimulus (teks & data) mirip buku persiapan TKA. Sedikit demi sedikit, lama-lama jadi jago!
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('latihan')" class="px-5 py-3 rounded-2xl bg-sage hover:bg-sage-dark text-white font-display font-bold text-sm flex items-center gap-2 shadow-sm transition active:scale-95">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            Mulai Latihan Santai
+                        </button>
+                        <button onclick="switchTab('simulasi')" class="px-5 py-3 rounded-2xl bg-softblue-light hover:bg-softblue text-softblue-dark hover:text-white font-display font-bold text-sm flex items-center gap-2 transition active:scale-95">
+                            <i data-lucide="timer" class="w-4 h-4"></i>
+                            Simulasi Try Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-amber-900/5 text-center">
+                    <div class="w-9 h-9 mx-auto mb-2 rounded-2xl bg-softblue-light text-softblue-dark flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div id="stat-total-answered" class="font-display font-extrabold text-xl text-slate-800">0</div>
+                    <div class="text-[11px] font-semibold text-slate-500">Soal Dijawab</div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-amber-900/5 text-center">
+                    <div class="w-9 h-9 mx-auto mb-2 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div id="stat-avg-score" class="font-display font-extrabold text-xl text-slate-800">0%</div>
+                    <div class="text-[11px] font-semibold text-slate-500">Akurasi Benar</div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-amber-900/5 text-center">
+                    <div class="w-9 h-9 mx-auto mb-2 rounded-2xl bg-butter-light text-amber-600 flex items-center justify-center">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div id="stat-total-bank" class="font-display font-extrabold text-xl text-slate-800">480</div>
+                    <div class="text-[11px] font-semibold text-slate-500">Bank Soal</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-base text-slate-800">Pilih Mata Pelajaran & Paket (40 Soal/Paket)</h3>
+                    <span class="text-xs font-medium text-slate-500">3 Paket per Mapel</span>
+                </div>
+                <div id="dashboard-packages" class="grid grid-cols-1 gap-4"></div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-base text-slate-800">Ringkasan Penguasaan Pelajaran</h3>
+                    <span class="text-xs font-medium text-slate-500">120 soal per mapel</span>
+                </div>
+                <div id="dashboard-subjects" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-amber-900/5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-base text-slate-800 flex items-center gap-2">
+                        <i data-lucide="medal" class="w-5 h-5 text-amber-500"></i>
+                        Lencana Pencapaian
+                    </h3>
+                    <span id="badge-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-butter-light text-amber-800">0/4 Terbuka</span>
+                </div>
+                <div id="badges-container" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: LATIHAN SANTAI -->
+        <section id="view-latihan" class="tab-content hidden space-y-4">
+            <div class="bg-white rounded-3xl p-4 shadow-card border border-amber-900/5 space-y-3">
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">1. Pilih Mata Pelajaran:</div>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="latihan-subject-filters"></div>
+                </div>
+                <div class="border-t border-slate-100 pt-2.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">2. Pilih Paket Soal (40 Soal per Paket):</div>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="latihan-package-filters"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 shadow-card border border-amber-900/5 space-y-3">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                            <span id="latihan-progress-label">Soal 1 dari 40</span>
+                            <span id="latihan-type-badge" class="px-2.5 py-0.5 rounded-full bg-softblue-light text-softblue-dark">Pilihan Ganda</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-creamDark rounded-full overflow-hidden">
+                            <div id="latihan-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <button onclick="shuffleCurrentPractice()" title="Acak Urutan Soal" class="p-2.5 rounded-2xl bg-cream hover:bg-creamDark text-slate-600 transition shrink-0">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+                        <span class="font-semibold">Lompat ke Nomor (1–40):</span>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sage"></span>Benar</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-coral"></span>Salah</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Belum</span>
+                        </div>
+                    </div>
+                    <div id="latihan-number-grid" class="grid grid-cols-8 sm:grid-cols-10 gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <div id="latihan-question-container" class="space-y-4"></div>
+
+            <div class="flex items-center justify-between gap-3 pt-2">
+                <button id="btn-latihan-prev" onclick="navigatePractice(-1)" class="px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-display font-bold text-sm flex items-center gap-1.5 hover:bg-slate-50 disabled:opacity-40 transition">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                </button>
+                <button id="btn-latihan-check" onclick="checkPracticeAnswer()" class="flex-1 max-w-xs px-6 py-3 rounded-2xl bg-sage hover:bg-sage-dark text-white font-display font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Cek Jawaban
+                </button>
+                <button id="btn-latihan-next" onclick="navigatePractice(1)" class="px-4 py-3 rounded-2xl bg-softblue hover:bg-softblue-dark text-white font-display font-bold text-sm flex items-center gap-1.5 shadow-sm transition">
+                    Berikutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: SIMULASI TRY OUT -->
+        <section id="view-simulasi" class="tab-content hidden space-y-5">
+            <div id="simulasi-intro" class="bg-white rounded-3xl p-6 shadow-soft border border-amber-900/5 space-y-5">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-softblue-light text-softblue-dark flex items-center justify-center">
+                        <i data-lucide="clipboard-check" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-butter-light text-amber-800 font-bold text-xs">Mode Ujian Terstandar</span>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-800 mt-2">Simulasi Try Out Per Pelajaran</h2>
+                        <p class="text-slate-600 text-sm max-w-md mx-auto mt-1 leading-relaxed">
+                            Pilih mata pelajaran dan paket ujian (40 soal • 60 menit) di bawah ini!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="max-w-xl mx-auto space-y-2">
+                    <div class="text-xs font-bold text-slate-600">1. Pilih Mata Pelajaran Ujian:</div>
+                    <div class="grid grid-cols-2 gap-2" id="sim-subject-selector">
+                        <button type="button" onclick="selectSimSubject('Bahasa Indonesia')" id="sim-subj-btn-Bahasa Indonesia" class="p-3 rounded-2xl border-2 border-softblue bg-softblue-light/40 text-left font-display font-bold text-xs text-slate-800 transition">📘 Bahasa Indonesia</button>
+                        <button type="button" onclick="selectSimSubject('Matematika')" id="sim-subj-btn-Matematika" class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-left font-display font-bold text-xs text-slate-800 transition">🧮 Matematika</button>
+                        <button type="button" onclick="selectSimSubject('IPAS')" id="sim-subj-btn-IPAS" class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-left font-display font-bold text-xs text-slate-800 transition">🔬 IPAS</button>
+                        <button type="button" onclick="selectSimSubject('Pendidikan Pancasila')" id="sim-subj-btn-Pendidikan Pancasila" class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-left font-display font-bold text-xs text-slate-800 transition">🛡️ Pendidikan Pancasila</button>
+                    </div>
+                </div>
+
+                <div class="max-w-xl mx-auto space-y-2">
+                    <div class="text-xs font-bold text-slate-600">2. Pilih Paket Soal (Masing-masing 40 Soal):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectSimPackage(1)" id="sim-pkg-btn-1" class="sim-pkg-card text-left p-3.5 rounded-2xl border-2 border-softblue bg-softblue-light/40 transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-extrabold text-sm text-slate-800">Paket 1</span>
+                                <span class="px-2 py-0.5 rounded-full bg-softblue text-white text-[10px] font-bold">40 Soal</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">60 Menit • Dasar & Konsep</p>
+                        </button>
+                        <button type="button" onclick="selectSimPackage(2)" id="sim-pkg-btn-2" class="sim-pkg-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-softblue/50 transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-extrabold text-sm text-slate-800">Paket 2</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">40 Soal</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">60 Menit • Penalaran Stimulus</p>
+                        </button>
+                        <button type="button" onclick="selectSimPackage(3)" id="sim-pkg-btn-3" class="sim-pkg-card text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-softblue/50 transition">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-extrabold text-sm text-slate-800">Paket 3</span>
+                                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">40 Soal</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">60 Menit • Tantangan HOTS</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center pt-1">
+                    <button onclick="startSimulation()" class="w-full max-w-xs mx-auto py-3.5 px-6 rounded-2xl bg-softblue hover:bg-softblue-dark text-white font-display font-bold text-base shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i> Mulai Ujian (40 Soal)
+                    </button>
+                </div>
+            </div>
+
+            <div id="simulasi-active" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-3.5 shadow-card border border-amber-900/5 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="px-3 py-1.5 rounded-xl bg-coral-light text-coral-dark font-display font-extrabold text-sm flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span id="sim-timer">60:00</span>
+                        </div>
+                        <span id="sim-q-counter" class="text-xs font-bold text-slate-600">Soal 1/40</span>
+                    </div>
+                    <button onclick="confirmFinishSimulation()" class="px-4 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white font-display font-bold text-xs shadow-xs transition">
+                        Selesai Ujian
+                    </button>
+                </div>
+
+                <div id="sim-number-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+                <div id="sim-question-container"></div>
+
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button id="btn-sim-prev" onclick="navigateSimulation(-1)" class="px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-display font-bold text-sm flex items-center gap-1.5 disabled:opacity-40">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button id="btn-sim-next" onclick="navigateSimulation(1)" class="px-5 py-3 rounded-2xl bg-softblue text-white font-display font-bold text-sm flex items-center gap-1.5 shadow-sm">
+                        Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="simulasi-result" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-900/5 text-center space-y-4">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-sage-light text-sage-dark font-display font-black text-2xl border-4 border-sage">
+                        <span id="sim-final-score">80</span>
+                    </div>
+                    <div>
+                        <h3 id="sim-result-title" class="font-display font-extrabold text-xl text-slate-800">Hebat Sekali!</h3>
+                        <p id="sim-result-subtitle" class="text-sm text-slate-600 mt-1">Kamu menjawab 32 dari 40 soal dengan tepat.</p>
+                    </div>
+                    <div id="sim-subject-breakdown" class="grid grid-cols-2 gap-2.5 text-left pt-2"></div>
+                    <div class="pt-2">
+                        <button onclick="resetSimulationView()" class="px-6 py-3 rounded-2xl bg-softblue text-white font-display font-bold text-sm shadow-sm hover:bg-softblue-dark transition">
+                            Ulangi Simulasi Baru
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-base text-slate-800 px-1">Pembahasan Hasil Simulasi</h4>
+                    <div id="sim-review-list" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: KELOLA SOAL -->
+        <section id="view-kelola" class="tab-content hidden space-y-5">
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-amber-900/5">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-full bg-butter-light text-amber-800 font-bold text-xs">Mode Kakak / Orang Tua</span>
+                        <h2 class="font-display font-extrabold text-xl text-slate-800 mt-1.5">Kelola Bank Soal TKA</h2>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                            Tambahkan soal latihan baru dari buku Tiga Serangkai milik adikmu ke sini, atau cadangkan data progres belajar.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-100">
+                    <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-softblue-light text-softblue-dark hover:bg-softblue hover:text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Backup (JSON)
+                    </button>
+                    <label class="px-3.5 py-2 rounded-xl bg-sage-light text-sage-dark hover:bg-sage hover:text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Impor JSON
+                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
+                    </label>
+                    <button onclick="confirmResetAll()" class="px-3.5 py-2 rounded-xl bg-coral-light text-coral-dark hover:bg-coral hover:text-white font-semibold text-xs flex items-center gap-1.5 transition ml-auto">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Awal
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-amber-900/5">
+                <h3 class="font-display font-bold text-base text-slate-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-sage"></i>
+                    Tambah Soal Baru
+                </h3>
+
+                <form id="add-question-form" onsubmit="handleAddQuestion(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Masuk ke Paket</label>
+                            <select id="new-q-package" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm font-medium focus:outline-none focus:border-softblue">
+                                <option value="1">Paket 1 (Dasar & Konsep)</option>
+                                <option value="2">Paket 2 (Penalaran Stimulus)</option>
+                                <option value="3">Paket 3 (Tantangan HOTS)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label>
+                            <select id="new-q-subject" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm font-medium focus:outline-none focus:border-softblue">
+                                <option value="Bahasa Indonesia">Bahasa Indonesia (Literasi)</option>
+                                <option value="Matematika">Matematika (Numerasi)</option>
+                                <option value="IPAS">IPAS (Sains & Sosial)</option>
+                                <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Soal TKA</label>
+                            <select id="new-q-type" onchange="renderDynamicFormFields()" required class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm font-medium focus:outline-none focus:border-softblue">
+                                <option value="single">Pilihan Ganda Biasa (1 Jawaban)</option>
+                                <option value="mcma">Pilihan Ganda Kompleks (MCMA / >1 Benar)</option>
+                                <option value="category">Tabel Kategori (Benar / Salah)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Stimulus Bacaan / Data (Opsional)</label>
+                        <textarea id="new-q-stimulus" rows="3" placeholder="Tulis kutipan cerita, paragraf informasi, atau data soal di sini..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-softblue"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan Utama *</label>
+                        <textarea id="new-q-prompt" rows="2" required placeholder="Contoh: Berdasarkan teks di atas, manakah pernyataan yang tepat?" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-softblue"></textarea>
+                    </div>
+
+                    <div id="dynamic-options-builder" class="space-y-2.5 bg-cream/60 p-4 rounded-2xl border border-slate-200/70"></div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pembahasan Langkah demi Langkah *</label>
+                        <textarea id="new-q-explanation" rows="2" required placeholder="Jelaskan cara menemukan jawaban yang benar..." class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-softblue"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-sage hover:bg-sage-dark text-white font-display font-bold text-sm shadow-sm transition active:scale-99">
+                        Simpan ke Bank Soal
+                    </button>
+                </form>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-display font-bold text-base text-slate-800">Daftar Soal Tersimpan (<span id="manage-q-count">0</span>)</h3>
+                </div>
+                <div id="manage-q-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/70 shadow-nav z-40">
+        <div class="max-w-3xl mx-auto px-2 py-2 flex items-center justify-around">
+            <button onclick="switchTab('beranda')" data-nav="beranda" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-softblue-dark bg-softblue-light transition">
+                <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+                <span class="font-display font-bold text-[11px]">Beranda</span>
+            </button>
+            <button onclick="switchTab('latihan')" data-nav="latihan" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-slate-500 hover:text-slate-800 transition">
+                <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
+                <span class="font-display font-bold text-[11px]">Latihan</span>
+            </button>
+            <button onclick="switchTab('simulasi')" data-nav="simulasi" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-slate-500 hover:text-slate-800 transition">
+                <i data-lucide="timer" class="w-5 h-5 mb-0.5"></i>
+                <span class="font-display font-bold text-[11px]">Simulasi</span>
+            </button>
+            <button onclick="switchTab('kelola')" data-nav="kelola" class="nav-btn flex flex-col items-center justify-center py-1.5 px-4 rounded-2xl text-slate-500 hover:text-slate-800 transition">
+                <i data-lucide="folder-plus" class="w-5 h-5 mb-0.5"></i>
+                <span class="font-display font-bold text-[11px]">Kelola Soal</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== SCRIPT MODULAR (URUTAN SESUAI DEPENDENCY) ==================== -->
+    <!-- 1. Data Soal Per Mata Pelajaran -->
+    <script src="js/data/bahasa-indonesia.js"></script>
+    <script src="js/data/matematika.js"></script>
+    <script src="js/data/index.js"></script>
+
+    <!-- 2. Metadata, State & Helpers -->
+    <script src="js/metadata.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/ui-helpers.js"></script>
+    <script src="js/question-renderer.js"></script>
+
+    <!-- 3. Fitur Per Halaman -->
+    <script src="js/dashboard.js"></script>
+    <script src="js/practice.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/manage-questions.js"></script>
+
+    <!-- 4. Entry Point -->
+    <script src="js/app.js"></script>
+</body>
+</html>
